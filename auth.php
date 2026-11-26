@@ -501,7 +501,12 @@ WHERE
                         $maninstance = $DB->get_record('enrol', ['courseid' => $courseid, 'enrol' => 'manual']);
 
                         if ($maninstance) {
-                            $manual->enrol_user($maninstance, $user->id, 5);
+                            if ($maninstance->enrolperiod) {
+                                $starttime = time();
+                                $manual->enrol_user($maninstance, $user->id, 5, $starttime, $starttime+$maninstance->enrolperiod);
+                            }else{
+                                $manual->enrol_user($maninstance, $user->id, 5);
+                            }
                         }
                     }
                 }
